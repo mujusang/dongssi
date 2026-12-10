@@ -37,7 +37,12 @@
         <div class="brand-sub">1973년 수정판 원문 기준 · 증상별 처방과 혈위 도감</div>
       </div>
     </div>
-    <div class="brand-meta" id="metaLine" aria-live="polite">수록 자료를 불러오는 중입니다…</div>
+    <div class="mast-right">
+      <div class="brand-meta" id="metaLine" aria-live="polite">수록 자료를 불러오는 중입니다…</div>
+      <button type="button" class="hs-open" id="hsOpen">
+        <span class="hs-ico" aria-hidden="true">📱</span> 홈 화면에 추가
+      </button>
+    </div>
   </div>
 </div>
 
@@ -179,6 +184,35 @@
       <a href="https://kmong.com/gig/881705" target="_blank" rel="noopener">AI 에이전트로 마케팅 최적화</a></div>
   </div>
 </div>
+
+<dialog id="hsSheet" class="sheet hs-sheet" aria-label="홈 화면에 추가 안내">
+  <div class="sheet-bar">
+    <span class="sheet-title">홈 화면에 추가</span>
+    <button type="button" class="sheet-close" id="hsClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body hs-body">
+    <div class="hs-lead">홈 화면에 세워 두면 앱처럼 1초 만에 열립니다. 설치 파일도 회원가입도 없습니다.</div>
+
+    <div class="hs-block">
+      <div class="hs-brand"><span aria-hidden="true">🍎</span> 아이폰 · 아이패드 (Safari)</div>
+      <ol class="hs-steps">
+        <li>화면 <b>아래 가운데 공유 아이콘</b>(□↑)을 누릅니다.</li>
+        <li>목록을 내려 <b>홈 화면에 추가</b>를 고릅니다.</li>
+        <li>오른쪽 위 <b>추가</b>를 누르면 끝입니다.</li>
+      </ol>
+    </div>
+
+    <div class="hs-block">
+      <div class="hs-brand"><span aria-hidden="true">🤖</span> 안드로이드 (크롬 · 삼성 인터넷)</div>
+      <ol class="hs-steps">
+        <li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다. 삼성 인터넷은 <b>≡</b>입니다.</li>
+        <li><b>홈 화면에 추가</b> → <b>추가</b>를 누르면 끝입니다.</li>
+      </ol>
+    </div>
+
+    <div class="hs-note">한 번 추가해 두면 다음부터는 홈 화면 아이콘만 누르면 됩니다.</div>
+  </div>
+</dialog>
 
 <dialog id="sheet" class="sheet" aria-label="상세 보기">
   <div class="sheet-bar">

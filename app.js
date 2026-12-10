@@ -89,6 +89,7 @@
     bindTabs();
     bindSearch();
     bindSheet();
+    bindHomeScreen();
 
     api('meta').then(function (res) {
       state.meta = res.data;
@@ -305,6 +306,20 @@
       if (p) { e.preventDefault(); openPoint(p.getAttribute('data-point')); return; }
       var r = e.target.closest('[data-recipe]');
       if (r) { e.preventDefault(); openRecipe(r.getAttribute('data-recipe')); }
+    });
+  }
+
+  /* ── 홈 화면에 추가 안내 ─────────────────────────────────────── */
+  function bindHomeScreen() {
+    var dlg = $('#hsSheet');
+    var open = $('#hsOpen');
+    if (!dlg || !open) return;
+    open.addEventListener('click', function () {
+      if (!dlg.open) dlg.showModal();
+    });
+    $('#hsClose').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg) dlg.close();
     });
   }
 
