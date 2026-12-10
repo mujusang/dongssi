@@ -56,6 +56,34 @@
 
   function isWide() { return window.matchMedia('(min-width: 1080px)').matches; }
 
+  /* ── 읽기 도구(Reader) 방지 ───────────────────────────────────
+     Safari 는 <p>·<article>·<section> 같은 글(기사) 태그가 쌓인
+     페이지를 글 페이지로 보고 읽기 도구로 넘긴다. 서버가 보내는
+     화면 조각도 넣기 전에 같은 태그를 div 로 바꿔, 문서 안에
+     글 태그가 하나도 남지 않게 한다. 클래스·글자·링크는 그대로라
+     화면은 100% 같다. */
+  var ARTICLE_TAGS = { ARTICLE: 1, SECTION: 1, ASIDE: 1, HEADER: 1, FOOTER: 1, P: 1 };
+
+  function deArticle(root) {
+    if (!root || !root.querySelectorAll) return root;
+    $$('article, section, aside, header, footer, p', root).forEach(function (old) {
+      if (!ARTICLE_TAGS[old.tagName]) return;
+      var box = document.createElement('div');
+      for (var i = 0; i < old.attributes.length; i++) {
+        box.setAttribute(old.attributes[i].name, old.attributes[i].value);
+      }
+      if (old.tagName === 'P') box.classList.add('tx');
+      while (old.firstChild) box.appendChild(old.firstChild);
+      old.parentNode.replaceChild(box, old);
+    });
+    return root;
+  }
+
+  function setHTML(el, html) {
+    el.innerHTML = html;
+    return deArticle(el);
+  }
+
   /* ── 초기 ───────────────────────────────────────────────────── */
   function init() {
     bindTabs();
@@ -72,12 +100,14 @@
       handleHash();
     }).catch(function (e) {
       $('#metaLine').textContent = '자료를 불러오지 못했습니다';
-      $('#recipeResults').innerHTML = errorBox(e);
+      setHTML($('#recipeResults'), errorBox(e));
       $('#recipeResults').setAttribute('aria-busy', 'false');
     });
 
     api('banner').then(function (res) {
-      $('#bannerSlot').innerHTML = res.html;
+      setHTML($('#bannerSlot'), res.html);
+      var funnel = $('#bannerSlot .funnel');
+      if (funnel) funnel.classList.add('promo');   // 읽기 도구가 고르지 않는 블록으로 표시
     }).catch(function () { /* 안내 카드는 없어도 된다 */ });
   }
 
@@ -179,12 +209,12 @@
     el.innerHTML = skeleton();
     api('recipes', { q: state.q.recipes, group: state.group }).then(function (res) {
       if (t !== state.token.recipes) return;
-      el.innerHTML = res.html;
+      setHTML(el, res.html);
       el.dataset.loaded = '1';
       busy(el, false);
     }).catch(function (e) {
       if (t !== state.token.recipes) return;
-      el.innerHTML = errorBox(e);
+      setHTML(el, errorBox(e));
       busy(el, false);
     });
   }
@@ -196,12 +226,12 @@
     el.innerHTML = skeleton();
     api('points', { q: state.q.points, part: state.part }).then(function (res) {
       if (t !== state.token.points) return;
-      el.innerHTML = res.html;
+      setHTML(el, res.html);
       el.dataset.loaded = '1';
       busy(el, false);
     }).catch(function (e) {
       if (t !== state.token.points) return;
-      el.innerHTML = errorBox(e);
+      setHTML(el, errorBox(e));
       busy(el, false);
     });
   }
@@ -213,11 +243,11 @@
     busy(el, true);
     el.innerHTML = '<p class="loading">침법 요약을 불러오는 중입니다…</p>';
     api('guide').then(function (res) {
-      el.innerHTML = res.html;
+      setHTML(el, res.html);
       guideLoaded = true;
       busy(el, false);
     }).catch(function (e) {
-      el.innerHTML = errorBox(e);
+      setHTML(el, errorBox(e));
       busy(el, false);
     });
   }
@@ -241,10 +271,10 @@
     var side = kind === 'point' ? $('#pointSide') : $('#recipeSide');
     var wide = isWide();
     if (wide && side && !$('#panel-' + (kind === 'point' ? 'points' : 'recipes')).hidden) {
-      side.innerHTML = html;
+      setHTML(side, html);
       side.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     } else {
-      sheetBody.innerHTML = html;
+      setHTML(sheetBody, html);
       $('.sheet-title', sheet).textContent = kind === 'point' ? '혈위 상세' : '처방 상세';
       if (!sheet.open) sheet.showModal();
       sheetBody.scrollTop = 0;
@@ -254,7 +284,7 @@
 
   function showError(e) {
     var box = errorBox(e);
-    sheetBody.innerHTML = box;
+    setHTML(sheetBody, box);
     $('.sheet-title', sheet).textContent = '오류';
     if (!sheet.open) sheet.showModal();
   }

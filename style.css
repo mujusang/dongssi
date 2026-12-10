@@ -167,7 +167,7 @@ h1, h2, h3 { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", ser
 .side { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); min-height: 240px; }
 .side-empty { padding: 48px 28px; text-align: center; color: var(--muted); }
 .side-empty strong { display: block; margin: 10px 0 6px; color: var(--ink-soft); font-size: 15px; }
-.side-empty p { margin: 0 auto; max-width: 30ch; font-size: 13px; line-height: 1.65; }
+.side-empty .side-note { margin: 0 auto; max-width: 30ch; font-size: 13px; line-height: 1.65; }
 .side-glyph {
   display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
   background: var(--green-soft); color: var(--green); font-family: "Noto Serif KR", serif; font-size: 19px;
@@ -190,12 +190,12 @@ h1, h2, h3 { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", ser
   color: var(--green); display: flex; align-items: center; gap: 7px;
 }
 .block h3::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-.block p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--ink-soft); }
-.block p.muted { color: var(--muted); font-size: 13.5px; }
+.block p, .block .tx { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--ink-soft); }
+.block p.muted, .block .tx.muted { color: var(--muted); font-size: 13.5px; }
 .block-warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; border-bottom: 1px solid var(--warn-line); }
 .block-warn h3 { color: #8a5a1e; }
 .block-warn h3::before { background: #b07b34; }
-.block-warn p { color: #6e4d22; }
+.block-warn p, .block-warn .tx { color: #6e4d22; }
 
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .step { display: flex; gap: 10px; align-items: flex-start; }
@@ -252,7 +252,7 @@ h1, h2, h3 { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", ser
   background: #fff; border: 1px solid #e0cda7; border-radius: 999px; padding: 3px 10px; margin-top: 2px;
 }
 .funnel-body h3 { margin: 0 0 4px; font-size: 18px; color: #4d3a1c; }
-.funnel-body p { margin: 0 0 8px; font-size: 13.5px; color: #6d5734; line-height: 1.65; max-width: 70ch; }
+.funnel-body p, .funnel-body .tx { margin: 0 0 8px; font-size: 13.5px; color: #6d5734; line-height: 1.65; max-width: 70ch; }
 .funnel-meta { font-size: 11.5px; color: #90764c; }
 
 /* ── 사주도사 띠(머리 아래) ───────────────────────────────────── */
@@ -373,10 +373,10 @@ h1, h2, h3 { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", ser
 .guide { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 34px; box-shadow: var(--shadow); }
 .guide-head { border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 6px; }
 .guide-head h2 { margin: 0 0 8px; font-size: 27px; }
-.guide-head p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.guide-head p, .guide-head .tx { margin: 0; color: var(--ink-soft); font-size: 15px; }
 .guide-sec { padding: 18px 0; border-bottom: 1px dashed var(--line); }
 .guide-sec h3 { margin: 0 0 8px; font-size: 17px; color: var(--green-deep); }
-.guide-sec p { margin: 0 0 7px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.75; }
+.guide-sec p, .guide-sec .tx { margin: 0 0 7px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.75; }
 .safety {
   margin-top: 20px; background: var(--warn-bg); border: 1px solid var(--warn-line);
   border-radius: 10px; padding: 14px 16px; font-size: 13.5px; color: #6e4d22; line-height: 1.7;
@@ -385,7 +385,7 @@ h1, h2, h3 { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", ser
 /* ── 빈 상태·오류 ─────────────────────────────────────────────── */
 .empty { background: var(--panel); border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 44px 24px; text-align: center; color: var(--muted); }
 .empty strong { display: block; color: var(--ink-soft); font-size: 16px; margin-bottom: 6px; }
-.empty p { margin: 0; font-size: 13.5px; }
+.empty p, .empty .tx { margin: 0; font-size: 13.5px; }
 .loading { color: var(--muted); font-size: 13.5px; padding: 22px 4px; }
 .skeleton { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 12px; }
 .skeleton span { display: block; height: 118px; border-radius: var(--radius); background: linear-gradient(90deg, #efece3, #f7f5ee, #efece3); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
@@ -407,7 +407,7 @@ h1, h2, h3 { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", ser
 /* ── 발 ───────────────────────────────────────────────────────── */
 .foot { border-top: 1px solid var(--line); background: #f0ede4; margin-top: 10px; }
 .foot-inner { max-width: 1180px; margin: 0 auto; padding: 24px 28px 34px; font-size: 12px; color: var(--muted); line-height: 1.7; }
-.foot-inner p { margin: 0 0 6px; max-width: 100ch; }
+.foot-inner .foot-line { margin: 0 0 6px; max-width: 100ch; }
 .foot-brand { font-family: "Noto Serif KR", serif; font-size: 14px; color: var(--ink-soft); font-weight: 700; }
 .foot-warn { color: #8a6a3c; }
 
