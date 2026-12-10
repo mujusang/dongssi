@@ -107,7 +107,7 @@
     api('banner').then(function (res) {
       setHTML($('#bannerSlot'), res.html);
       var funnel = $('#bannerSlot .funnel');
-      if (funnel) funnel.classList.add('promo');   // 읽기 도구가 고르지 않는 블록으로 표시
+      if (funnel) funnel.classList.add('promo', 'instapaper_hide');   // 읽기 도구가 고르지 않는 블록으로 표시
     }).catch(function () { /* 안내 카드는 없어도 된다 */ });
   }
 
