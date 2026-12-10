@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동씨침 정통 처방툴 · 가온자리 한의학 연구회</title>
+<meta name="description" content="동경창 선생 《동씨침구정경기혈학》 1973년 수정판을 기준으로 증상별 처방 94방과 동씨기혈 207혈을 찾아보는 한의사용 도구입니다.">
+<meta name="theme-color" content="#24463a">
+<link rel="canonical" href="https://dongssi.gaonnarae.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동씨침 정통 처방툴">
+<meta property="og:title" content="동씨침 정통 처방툴 — 증상별 처방 94방 · 동씨기혈 207혈">
+<meta property="og:description" content="1973년 수정판 원문을 기준으로 증상별 처방과 동씨기혈 207혈을 찾아보는 한의사용 도구입니다.">
+<meta property="og:url" content="https://dongssi.gaonnarae.com/">
+<meta property="og:image" content="https://dongssi.gaonnarae.com/og-image.png?v=20261210">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="동씨침 정통 처방툴 — 증상별 처방 94방 · 동씨기혈 207혈">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동씨침 정통 처방툴 — 증상별 처방 94방 · 동씨기혈 207혈">
+<meta name="twitter:description" content="1973년 수정판 원문 기준 · 증상별 처방과 동씨기혈 도감을 한 화면에서.">
+<meta name="twitter:image" content="https://dongssi.gaonnarae.com/og-image.png?v=20261210">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">鍼</span>
+      <div class="brand-text">
+        <p class="brand-kicker">董氏針灸 · 正經奇穴</p>
+        <h1>동씨침 정통 처방툴</h1>
+        <p class="brand-sub">1973년 수정판 원문 기준 · 증상별 처방과 혈위 도감</p>
+      </div>
+    </div>
+    <p class="brand-meta" id="metaLine" aria-live="polite">수록 자료를 불러오는 중입니다…</p>
+  </div>
+</header>
+
+<a class="ribbon" id="ribbonSaju" href="https://mujusang.github.io/saju/?utm_source=dongssi" target="_blank" rel="noopener">
+  <span class="ribbon-mark" aria-hidden="true">命</span>
+  <span class="ribbon-text"><b>사주도사</b> · 진료실 밖 운의 흐름과 오늘의 일진까지 — 정통 명리로 일상어처럼 풀어 봅니다.</span>
+  <span class="ribbon-go" aria-hidden="true">바로 보기 →</span>
+</a>
+
+<nav class="tabs" aria-label="주요 화면">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab is-active" role="tab" aria-selected="true" data-tab="recipes">증상별 처방</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="points">동씨기혈 도감</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="guide">동씨 침법</button>
+  </div>
+</nav>
+
+<main id="main" class="page">
+
+  <section class="panel" id="panel-recipes" role="tabpanel" aria-label="증상별 처방">
+    <div class="toolbar">
+      <div class="searchbox">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="M13.5 13.5 L18 18"></path></svg>
+        <input id="q-recipes" type="search" inputmode="search" autocomplete="off"
+               placeholder="증상이나 혈 이름으로 찾기 — 편두통, 영골" aria-label="증상 검색">
+      </div>
+    </div>
+    <div class="chips" id="groupChips" role="group" aria-label="계통 필터"></div>
+    <div class="workspace">
+      <div class="results" id="recipeResults" aria-live="polite" aria-busy="true"></div>
+      <aside class="side" id="recipeSide" aria-label="처방 상세">
+        <div class="side-empty">
+          <span class="side-glyph" aria-hidden="true">方</span>
+          <strong>처방을 하나 골라 주세요</strong>
+          <p>1순위 도마 조합, 2·3순위 대안, 자침 깊이와 주의사항이 여기에 펼쳐집니다.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-points" role="tabpanel" aria-label="동씨기혈 도감" hidden>
+    <div class="toolbar">
+      <div class="searchbox">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="M13.5 13.5 L18 18"></path></svg>
+        <input id="q-points" type="search" inputmode="search" autocomplete="off"
+               placeholder="혈 이름·번호·주치로 찾기 — 사마, 22.05, 무릎" aria-label="혈위 검색">
+      </div>
+    </div>
+    <div class="chips chips-parts" id="partChips" role="group" aria-label="부위 필터"></div>
+    <div class="workspace">
+      <div class="results" id="pointResults" aria-live="polite" aria-busy="true"></div>
+      <aside class="side" id="pointSide" aria-label="혈위 상세">
+        <div class="side-empty">
+          <span class="side-glyph" aria-hidden="true">穴</span>
+          <strong>혈위를 하나 골라 주세요</strong>
+          <p>취혈 위치, 자침 깊이, 해부·장부 신경, 주치와 금기가 여기에 펼쳐집니다.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-guide" role="tabpanel" aria-label="동씨 침법" hidden>
+    <div id="guideBody" class="guide-wrap" aria-live="polite" aria-busy="true"></div>
+  </section>
+
+  <div id="bannerSlot"></div>
+
+  <section class="more" id="moreTools" aria-labelledby="moreTitle">
+    <div class="more-head">
+      <p class="more-kicker">가온자리에서 만든 것</p>
+      <h2 id="moreTitle">이 도구와 함께 쓰면 좋은 것</h2>
+      <p class="more-sub">진료실 안의 침부터 진료실 밖 운의 흐름, 환자분께 보여 드릴 자료까지 — 같은 사람이 직접 만들어 쓰는 것들입니다.</p>
+    </div>
+
+    <a class="saju" id="cardSaju" href="https://mujusang.github.io/saju/?utm_source=dongssi" target="_blank" rel="noopener">
+      <span class="saju-orbit" aria-hidden="true">
+        <span class="saju-orbit-in">命</span>
+      </span>
+      <span class="saju-body">
+        <span class="saju-kicker">사주도사 · 정통 3축 명리 <em class="saju-free">무료</em></span>
+        <span class="saju-title">진료실 밖 운의 흐름과 일진까지 — 사주도사</span>
+        <span class="saju-desc">생년월일시 하나로 평생 사주 풀이부터 오늘의 일진·운세까지, 어려운 한자 대신 내 일상어로 풀어 주는 명리 도우미입니다. 정통 3축 명리 엔진으로 만세력과 용신을 세우고, 궁금한 것은 그 자리에서 바로 물어 답을 받습니다. 설치도 회원가입도 없이 지금 열립니다.</span>
+        <span class="saju-tags">
+          <span>평생 사주 풀이</span><span>오늘의 운세·일진</span><span>묻는 말에 일상어로 답</span>
+        </span>
+        <span class="saju-cta">사주도사 바로 보기 <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+
+    <ul class="more-grid">
+      <li>
+        <a class="tool-card" id="cardHerbal" href="https://mujusang.github.io/herbal-safety/" target="_blank" rel="noopener">
+          <span class="tc-top">
+            <span class="tc-icon" aria-hidden="true">藥</span>
+            <span class="tc-badge">임상 참고</span>
+          </span>
+          <span class="tc-name">한약과 간 건강 — 67만 명 연구</span>
+          <span class="tc-desc">건강보험심사평가원 청구 자료 67만 2,411명을 9년 치로 살펴본 결과, 한의사가 처방한 한약 뒤 간손상 위험은 0.99로 늘지 않았고 양약은 2.44배였습니다. 환자분께 그대로 보여 드릴 수 있는 안내 페이지입니다.</span>
+          <span class="tc-go">연구 안내 페이지 열기 <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" id="cardStudy" href="https://kmong.com/gig/879548" target="_blank" rel="noopener">
+          <span class="tc-top">
+            <span class="tc-icon" aria-hidden="true">學</span>
+            <span class="tc-badge">크몽 · 17,000원</span>
+          </span>
+          <span class="tc-name">한 장 공부법</span>
+          <span class="tc-desc">종이 한 장에 오늘 배운 것을 정리해 굴리는 원페이지 학습법. 아이 공부와 자기 공부에 바로 쓰는 얇고 단단한 전자책입니다.</span>
+          <span class="tc-go">전자책 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" id="cardMarketing" href="https://kmong.com/gig/881705" target="_blank" rel="noopener">
+          <span class="tc-top">
+            <span class="tc-icon" aria-hidden="true">商</span>
+            <span class="tc-badge">크몽 · 29,000원</span>
+          </span>
+          <span class="tc-name">AI 에이전트로 마케팅 최적화</span>
+          <span class="tc-desc">6일 로드맵과 후킹 공식, 채널별 역할표에 지시문 40선까지. 한의원과 개인 사업장에서 실제로 굴린 마케팅 체계를 그대로 옮긴 전자책입니다.</span>
+          <span class="tc-go">전자책 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-brand">가온자리 한의학 연구회</p>
+    <p>출전 · 동경창 《董氏針灸正經奇穴學》 1973년 수정판(왕전민 편), 세계동씨침구학회 정통 혈위 목록,
+      eLotus·McCann 표준 번호, 대한침구의학회 「동씨침법」, 국내 임상 정리본.</p>
+    <p class="foot-warn">이 도구는 한의사의 임상 참고용입니다. 진단과 처방의 최종 판단은 진료하는 한의사가 하며,
+      응급 상황에서는 침보다 이송이 먼저입니다.</p>
+    <p class="foot-links">함께 보기 ·
+      <a href="https://mujusang.github.io/saju/?utm_source=dongssi" target="_blank" rel="noopener">사주도사</a> ·
+      <a href="https://mujusang.github.io/herbal-safety/" target="_blank" rel="noopener">한약과 간 건강</a> ·
+      <a href="https://kmong.com/gig/879548" target="_blank" rel="noopener">한 장 공부법</a> ·
+      <a href="https://kmong.com/gig/881705" target="_blank" rel="noopener">AI 에이전트로 마케팅 최적화</a></p>
+  </div>
+</footer>
+
+<dialog id="sheet" class="sheet" aria-label="상세 보기">
+  <div class="sheet-bar">
+    <span class="sheet-title">상세</span>
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
